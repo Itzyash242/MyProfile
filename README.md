@@ -2,7 +2,9 @@
 
 A responsive, single-page personal portfolio built with plain **HTML, CSS and JavaScript**. No backend, database, or build step is needed — just open `index.html` in a browser.
 
-https://cdn.phototourl.com/anon/2026-12-02-b8a6ba1b-c12d-4d25-959e-674758f789b0.png
+## 📸 Preview
+
+![Portfolio Preview](https://cdn.phototourl.com/anon/2026-12-02-b8a6ba1b-c12d-4d25-959e-674758f789b0.png)
 
 ## About
 
