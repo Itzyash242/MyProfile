@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="Portfolio of Rana Yashkumar — Computer Engineering Diploma holder and B.Tech CSE student skilled in Web Development, Databases, Networking, and AI.">
+<title>Rana Yashkumar | Neon Portfolio</title>
+<style>
+:root{
+  --bg:#080b16;
+  --panel:#10172a;
+  --text:#eef4ff;
+  --muted:#a8b3ca;
+  --cyan:#44f5ff;
+  --pink:#d66bff;
+  --line:rgba(68,245,255,.22);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 10% 0%,#172342 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#25143d 0,transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+nav{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:rgba(8,11,22,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.navinner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.brand{font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+section{padding:72px 0;scroll-margin-top:65px}
+.hero{min-height:84vh;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px;padding-top:50px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;margin:14px 0 18px;letter-spacing:-2px}
+h1 span,.gradient{background:linear-gradient(90deg,var(--cyan),var(--pink));color:transparent;background-clip:text;-webkit-background-clip:text}
+.lead{color:var(--muted);font-size:1.06rem;max-width:660px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-block;
+  padding:11px 18px;
+  border-radius:10px;
+  border:1px solid var(--cyan);
+  font-weight:800;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.95rem;
+  transition:.2s;
+}
+.btn.primary{background:var(--cyan);color:#071018;box-shadow:0 0 24px #44f5ff30}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 20px #44f5ff3c}
+.profilebox{
+  padding:24px 20px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(145deg,#111b31dd,#141022dd);
+  box-shadow:0 0 45px #44f5ff0c;
+  text-align:center;
+}
+.avatar{
+  width:160px;
+  height:160px;
+  margin:5px auto 18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--cyan);
+  box-shadow:0 0 30px #44f5ff42;
+  background:linear-gradient(145deg,#16253b,#211333);
+  font-size:3.3rem;
+  font-weight:900;
+  color:var(--cyan);
+}
+.profilebox small{color:var(--muted);display:block;margin-top:4px}
+.profilebox h3{margin:8px 0 0}
+.sociallinks{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sociallinks a{
+  font-size:.84rem;
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#0c1324;
+  color:var(--cyan);
+  transition:.2s;
+}
+.sociallinks a:hover{border-color:var(--cyan);background:#14223d}
+.sectionhead{margin-bottom:26px}
+.sectionhead h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:3px 0}
+.sectionhead p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#10182bdf,#0e1120df);
+}
+.card h3{margin:0 0 8px}
+.card p{margin:0;color:var(--muted)}
+.card .meta{color:var(--cyan);font-size:.9rem;font-weight:600;margin-bottom:10px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.card li{margin-bottom:6px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{
+  border:1px solid #d66bff55;
+  background:#d66bff12;
+  border-radius:99px;
+  padding:4px 11px;
+  color:#e5c2ff;
+  font-size:.85rem;
+}
+.tag.cyan{
+  border-color:rgba(68,245,255,.35);
+  background:rgba(68,245,255,.08);
+  color:#bdfaff;
+}
+.skillgroup h3{color:var(--cyan);font-size:1.05rem;margin-bottom:6px}
+.timeline{border-left:2px solid var(--cyan);padding-left:20px;display:grid;gap:18px}
+.timeline .card{position:relative}
+.timeline .card:before{
+  content:"";
+  position:absolute;
+  left:-28px;
+  top:25px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 14px var(--cyan);
+}
+.contactlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contactitem{
+  padding:14px 16px;
+  background:#10172a;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  transition:.2s;
+}
+a.contactitem:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.contactitem b{color:var(--cyan);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.contactitem.full{grid-column:1 / -1}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center;font-size:.9rem}
+.note{color:#9eabc4;font-size:.85rem;margin-top:12px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:40px}
+  .profilebox{max-width:390px;width:100%;margin:auto}
+  .grid,.contactlist{grid-template-columns:1fr}
+  .navinner{align-items:flex-start;flex-direction:column;gap:8px}
+  .navlinks{gap:11px;font-size:.88rem}
+  section{padding:52px 0}
+  h1{letter-spacing:-1.5px}
+}
+@media print{
+  nav,.actions,.sociallinks,.note{display:none}
+  body{background:#fff;color:#111}
+  .card,.profilebox,.contactitem{background:#fff;border:1px solid #bbb;color:#111;box-shadow:none}
+  .lead,.card p,.card li,.sectionhead p,.profilebox small{color:#333}
+  .card .meta,.contactitem b,.brand span,.kicker{color:#000}
+  .tag,.tag.cyan{border:1px solid #999;background:#f4f4f4;color:#111}
+  section{padding:20px 0}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap navinner">
+    <a class="brand" href="#home">YASH<span>_RANA</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#languages">Languages</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div>
+      <div class="kicker">Diploma in Computer Engineering · B.Tech CSE Student</div>
+      <h1>Hi, I'm<br><span>Rana Yashkumar</span></h1>
+      <p class="lead">Computer Engineering diploma holder, currently pursuing B.Tech in Computer Science and Engineering, with strong fundamentals in programming, databases, networking, and full-stack web development.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Contact Me ↗</a>
+        <a class="btn" href="#projects">View Projects</a>
+        <button class="btn" onclick="window.print()">Save as PDF</button>
+      </div>
+    </div>
+    <aside class="profilebox">
+      <div class="avatar" aria-label="Profile placeholder">YR</div>
+      <h3>Rana Yashkumar</h3>
+      <small>B.Tech CSE · Diploma in Computer Engg.</small>
+      <div class="tagrow" style="justify-content:center">
+        <span class="tag">Software &amp; Web Dev</span>
+        <span class="tag">Networking &amp; IT</span>
+      </div>
+      <div class="sociallinks">
+        <a href="https://github.com/Itzyash242" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/rana-yashkumar-81107b42b" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="note">Vadodara, Gujarat, India</p>
+    </aside>
+  </section>
+
+  <!-- 01 / ABOUT -->
+  <section id="about">
+    <div class="sectionhead">
+      <div class="kicker">01 / About</div>
+      <h2>Professional <span class="gradient">Summary</span></h2>
+      <p>Motivated computer engineering graduate ready to build and grow.</p>
+    </div>
+    <div class="card">
+      <p>Computer Engineering diploma holder, currently pursuing B.Tech in Computer Science and Engineering, with strong fundamentals in programming, databases and networking. Completed two internships and built hands-on projects using PHP, JavaScript and MySQL. Quick learner with good problem-solving skills, seeking an entry-level IT or software role to apply technical knowledge and grow professionally.</p>
+    </div>
+  </section>
+
+  <!-- 02 / SKILLS -->
+  <section id="skills">
+    <div class="sectionhead">
+      <div class="kicker">02 / Toolkit</div>
+      <h2>Technical &amp; <span class="gradient">Soft Skills</span></h2>
+      <p>Core technologies, tools, networking, and interpersonal strengths.</p>
+    </div>
+    <div class="grid">
+      <div class="card skillgroup">
+        <h3>Programming Languages</h3>
+        <div class="tagrow">
+          <span class="tag cyan">C</span>
+          <span class="tag cyan">C++</span>
+          <span class="tag cyan">Python</span>
+          <span class="tag cyan">JavaScript</span>
+          <span class="tag cyan">TypeScript</span>
+          <span class="tag cyan">PHP</span>
+          <span class="tag cyan">HTML</span>
+          <span class="tag cyan">CSS</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Frameworks &amp; Libraries</h3>
+        <div class="tagrow">
+          <span class="tag cyan">React.js</span>
+          <span class="tag cyan">Node.js</span>
+          <span class="tag cyan">Django</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Databases</h3>
+        <div class="tagrow">
+          <span class="tag cyan">MySQL</span>
+          <span class="tag cyan">SQL</span>
+          <span class="tag cyan">MongoDB</span>
+          <span class="tag cyan">Database Management Systems</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Networking</h3>
+        <div class="tagrow">
+          <span class="tag cyan">TCP/IP</span>
+          <span class="tag cyan">DNS</span>
+          <span class="tag cyan">IP Addressing</span>
+          <span class="tag cyan">LAN/WAN</span>
+          <span class="tag cyan">Network Troubleshooting</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>AI &amp; Machine Learning</h3>
+        <div class="tagrow">
+          <span class="tag cyan">Artificial Intelligence</span>
+          <span class="tag cyan">Machine Learning</span>
+          <span class="tag cyan">Deep Learning</span>
+          <span class="tag cyan">Generative AI</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Technical Support</h3>
+        <div class="tagrow">
+          <span class="tag cyan">Hardware</span>
+          <span class="tag cyan">Software</span>
+          <span class="tag cyan">Troubleshooting</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="tagrow">
+          <span class="tag cyan">Git</span>
+          <span class="tag cyan">GitHub</span>
+          <span class="tag cyan">Visual Studio Code</span>
+          <span class="tag cyan">MS Office / Office Automation</span>
+        </div>
+      </div>
+
+      <div class="card skillgroup">
+        <h3>Soft Skills</h3>
+        <div class="tagrow">
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Quick Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / INTERNSHIP EXPERIENCE -->
+  <section id="experience">
+    <div class="sectionhead">
+      <div class="kicker">03 / Experience</div>
+      <h2>Internship <span class="gradient">Experience</span></h2>
+      <p>Hands-on industry exposure in web development.</p>
+    </div>
+    <div class="timeline">
+      <div class="card">
+        <h3>Web Development Intern — S.K. Infosoft</h3>
+        <div class="meta">Vadodara, Gujarat · 09 Jun 2025 – 05 Jul 2025</div>
+        <ul>
+          <li>Completed a 4-week web development internship, working with 4 technologies (PHP, HTML, JavaScript, MySQL) in a professional development environment.</li>
+          <li>Gained exposure to professional development processes and technical workflows.</li>
+          <li>Received a satisfactory performance remark in the internship completion certificate.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag cyan">PHP</span>
+          <span class="tag cyan">HTML</span>
+          <span class="tag cyan">JavaScript</span>
+          <span class="tag cyan">MySQL</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Web Development Intern — ARTH Training Institute</h3>
+        <div class="meta">Vadodara, Gujarat · 04 Jul 2024 – 10 Jul 2024</div>
+        <ul>
+          <li>Successfully completed a web development internship.</li>
+          <li>Built practical understanding of front-end and web development fundamentals.</li>
+          <li>Practised creating basic web pages using HTML, CSS and JavaScript.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag cyan">HTML</span>
+          <span class="tag cyan">CSS</span>
+          <span class="tag cyan">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / PROJECTS -->
+  <section id="projects">
+    <div class="sectionhead">
+      <div class="kicker">04 / Projects</div>
+      <h2>Featured <span class="gradient">Projects</span></h2>
+      <p>Web applications designed and built from scratch.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>MyCode — Coding Learning Website</h3>
+        <div class="meta">Full-Stack Web Application</div>
+        <ul>
+          <li>Independently designed and developed a web application for learning coding, with Home, About, Contact Us pages and a Start Learning flow.</li>
+          <li>Built user Login and Join Us (registration) pages with email and password fields, connected to a MySQL database using PHP.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Personal Portfolio Website (MyProfile)</h3>
+        <div class="meta">Responsive Portfolio Web App</div>
+        <ul>
+          <li>Designed and developed a responsive portfolio website with About, Skills, Experience, Projects, Education, Certifications, Languages and Contact sections.</li>
+          <li>Added a navigation menu, a Save as PDF option and CSS styling for a clean, professional layout.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / EDUCATION -->
+  <section id="education">
+    <div class="sectionhead">
+      <div class="kicker">05 / Education</div>
+      <h2>Academic <span class="gradient">Journey</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="card">
+        <h3>B.Tech in Computer Science and Engineering</h3>
+        <p><b>ITM Vocational University, Vadodara, Gujarat</b></p>
+        <p>2026 – Pursuing</p>
+      </div>
+
+      <div class="card">
+        <h3>Diploma in Computer Engineering</h3>
+        <p><b>S.B. Polytechnic, Vadodara, Gujarat</b></p>
+        <p>Gujarat Technological University, Gandhinagar, Gujarat · 2023 – Jul 2026 · CGPA: 8.02</p>
+      </div>
+
+      <div class="card">
+        <h3>12th Equivalent Certificate</h3>
+        <p><b>Gujarat Secondary and Higher Secondary Education Board, Gandhinagar, Gujarat</b></p>
+        <p>Jul 2026 · Completed</p>
+      </div>
+
+      <div class="card">
+        <h3>10th Standard</h3>
+        <p><b>Lal Bahadur Shastri Vidyalaya, Vadodara, Gujarat</b></p>
+        <p>March 2023 · Percentage: 50%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="sectionhead">
+      <div class="kicker">06 / Credentials</div>
+      <h2>Certifications &amp; <span class="gradient">Courses</span></h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>AI for Business Professionals</h3>
+        <div class="meta">HP LIFE (HP Foundation) · Oct 2026</div>
+        <p>Certified in applying Artificial Intelligence concepts and tools in business workflows.</p>
+      </div>
+
+      <div class="card">
+        <h3>Critical Thinking in the AI Era</h3>
+        <div class="meta">HP LIFE (HP Foundation) · Oct 2026</div>
+        <p>Completed certification focused on analytical evaluation and decision-making alongside AI.</p>
+      </div>
+
+      <div class="card">
+        <h3>Business Email</h3>
+        <div class="meta">HP LIFE (HP Foundation) · Oct 2026</div>
+        <p>Certified in professional workplace email etiquette and effective business communication.</p>
+      </div>
+
+      <div class="card">
+        <h3>Drone Service Technician (450 Hours)</h3>
+        <div class="meta">Electronics Sector Skills Council of India (NCVET), Skill India · Apr 2025</div>
+        <p>Completed 450-hour national skill qualification training in drone servicing and maintenance.</p>
+      </div>
+
+      <div class="card">
+        <h3>Certificate Course in Advance Office Automation</h3>
+        <div class="meta">K'S Computer Education, Vadodara · Jul 2023 · Grade: A+</div>
+        <p>Completed comprehensive training in office automation and computer applications with A+ grade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / LANGUAGES -->
+  <section id="languages">
+    <div class="sectionhead">
+      <div class="kicker">07 / Communication</div>
+      <h2>Languages <span class="gradient">Known</span></h2>
+    </div>
+    <div class="tagrow">
+      <span class="tag">Gujarati — Native</span>
+      <span class="tag">Hindi — Fluent</span>
+      <span class="tag">English — Intermediate</span>
+    </div>
+  </section>
+
+  <!-- 08 / CONTACT -->
+  <section id="contact">
+    <div class="sectionhead">
+      <div class="kicker">08 / Get in Touch</div>
+      <h2>Contact <span class="gradient">Me</span></h2>
+      <p>Reach out for entry-level IT, software development, or web development opportunities.</p>
+    </div>
+    <div class="contactlist">
+      <a class="contactitem" href="mailto:ranay6342@gmail.com">
+        <b>Email</b>
+        ranay6342@gmail.com
+      </a>
+      <a class="contactitem" href="tel:+917990846279">
+        <b>Phone</b>
+        +91 79908 46279
+      </a>
+      <a class="contactitem" href="https://www.linkedin.com/in/rana-yashkumar-81107b42b" target="_blank" rel="noopener">
+        <b>LinkedIn</b>
+        linkedin.com/in/rana-yashkumar-81107b42b ↗
+      </a>
+      <a class="contactitem" href="https://github.com/Itzyash242" target="_blank" rel="noopener">
+        <b>GitHub</b>
+        github.com/Itzyash242 ↗
+      </a>
+      <div class="contactitem full">
+        <b>Location</b>
+        Karelibaug, Vadodara, Gujarat 390018, India
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Rana Yashkumar · Neon Portfolio · Built with HTML, CSS &amp; JavaScript</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+  </html>
+            
