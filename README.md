@@ -1,4 +1,4 @@
-# Rana Yashkumar — Neon Portfolio
+# Rana Yashkumar — Portfolio
 
 A responsive, single-page personal portfolio built with plain **HTML, CSS and JavaScript**. No backend, database, or build step is needed — just open `index.html` in a browser.
 
